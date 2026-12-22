@@ -14,14 +14,14 @@ footer{margin:2.5vh 0}.dots{display:flex;gap:6px}.dots button{padding:0;width:9p
 dialog{border:0;width:min(94%,480px);max-height:94dvh;border-radius:28px;background:linear-gradient(#deebff,#f5f8ff 60%);padding:22px;color:inherit}dialog::backdrop{background:#09193799;backdrop-filter:blur(7px)}dialog button{background:white;color:#2155ca;font-size:14px}dialog img{width:36px}.q{margin:20px 0 12px auto;width:fit-content;background:#2766ee;color:white;border-radius:18px 18px 4px 18px;padding:12px 16px}.answer{animation:enter .35s both}.answer h3{margin:0 0 8px;font-size:21px;line-height:1.4}.answer p{margin:10px 0}.answer .row{background:#f3f7ff;padding:10px;font-size:15px;border-radius:10px;margin:5px 0}.next{background:#2561ec;color:white}.step{margin:14px 0;color:#2561ec;animation:enter .35s both}.step:last-child:after{content:" •••";animation:pulse .6s infinite alternate}details{font-size:13px;color:#586d89}summary{cursor:pointer}dialog footer{flex-wrap:wrap;margin:14px 0} @keyframes pulse{to{opacity:.1}}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:1020px){article{flex-basis:32.45%}}@media(max-width:760px){article{flex-basis:49.3%}header small{display:none}}@media(max-width:520px){article{flex-basis:min(87%,38vh)}section{gap:12px}main{margin:3vh auto}strong{font-size:18px}footer{font-size:11px}}
 </style>
-<main><header><div><img src="assets/xiaoyi.png" alt="小易"> <strong>小易 · AI 基金助手</strong>　<small>易方达互联网渠道服务构想</small></div><div><button aria-label="上一屏" onclick="move(-1)">‹</button> <button aria-label="下一屏" onclick="move(1)">›</button></div></header>
-<section></section><footer>互动原型 · 模拟数据与预设回答<div class="dots"></div>点击海报体验</footer></main>
+<main><header><div><img src="assets/xiaoyi.png" alt="小易"> <strong>小易 · AI 基金助手</strong></div><div><button aria-label="上一屏" onclick="move(-1)">‹</button> <button aria-label="下一屏" onclick="move(1)">›</button></div></header>
+<section></section><footer><div class="dots"></div><span class="hint">点击海报体验</span></footer></main>
 <dialog><div class="row"><div><img src="assets/xiaoyi.png" alt="小易"> <b id="title"></b></div><button onclick="dlg.close()">关闭 ×</button></div><div id="body" aria-live="polite"></div><footer id="actions"></footer><small>模拟分析 · 示例数据不代表真实产品表现，不构成投资建议</small></dialog>
 <script>
 const report45='reports/005827-2026Q'
 const view45={
 3:['市场','热点追踪','一条新闻，和我的基金有什么关系？','热点解读','看对持仓的影响','12 月 18 日 · 经销商大会','五粮液稳酒价，减少压货','五粮液|2.79%','四只白酒股合计|16.63%','蓝筹精选 A · 三季末净值占比','酒价稳了，基金就会涨吗？'],
-4:['AI','季报解读','半年落后基准，差距何时拉开？','回看三季报','查看分季对比','蓝筹精选 A · 2026 年三季报','近半年业绩对比','<span style="color:#225ee6">● 蓝筹精选 A</span>|−17.48%','<span style="color:#bc560c">● 业绩比较基准</span>|−2.07%','2026 年 4 月至 9 月 · 季报 §3.2.1','这半年，哪一季落后更多？']}
+4:['AI','季报解读','半年落后基准，差距何时拉开？','回看三季报','查看分季对比','蓝筹精选 A · 2026 年三季报','近半年业绩对比','<span style="color:#244f76">● 蓝筹精选 A</span>|−17.48%','<span style="color:#98adbf">● 业绩比较基准</span>|−2.07%','2026 年 4 月至 9 月 · 季报 §3.2.1','这半年，哪一季落后更多？']}
 
 const scenes=[
 ['持有','收益复盘','基金涨了，我怎么还亏了？','我的持仓','帮我算算这笔账','持有金额（元）','10,800.00','近一年涨幅|+8.00%','我的收益率|−10.00%','买入日净值 1.20，当前 1.08','核对买入日期|对齐净值区间|复算持有收益','你在年中买入，错过了前段上涨','年初净值 1.00，现在 1.08。你买入时净值已到 1.20。持有的 1 万份从 12,000 元变成 10,800 元，亏了 1,200 元。','我的持有收益率|−10.00%','基金全年涨幅|+8.00%','净值回到多少才持平？','净值要回到 1.20','从 1.08 回到 1.20，需要涨约 11.11%。示例按单笔买入计算，忽略费用和分红。','1.08 × (1 + 11.11%) ≈ 1.20'],
@@ -31,13 +31,39 @@ view45[3],view45[4]
 ]
 const $=x=>document.querySelector(x), rail=$('section'),dlg=$('dialog'),body=$('#body'),actions=$('#actions')
 const row=s=>{let [a,b]=s.split('|');return '<div class="row"><span>'+a+'</span><b class="'+(b.startsWith('+')?'red':b.startsWith('−')?'green':'')+'">'+b+'</b></div>'}
+function exposureBars(compact = true) {
+  const values = [38.95,15.68,16.63];
+  const width = compact ? 270 : 480, height = compact ? 144 : 220;
+  const left = compact ? 30 : 52, right = compact ? 254 : 458;
+  const top = compact ? 22 : 52, bottom = compact ? 112 : 170;
+  const centers = compact ? [76,144,212] : [125,260,395];
+  const barWidth = compact ? 20 : 26;
+  const ticks = compact ? [0,20,40] : [0,10,20,30,40];
+  const y = value => bottom - value / 40 * (bottom - top);
+  const axisFont = compact ? 9 : 12, valueFont = compact ? 10.5 : 16;
+  const title = compact ? '' : '<text x="18" y="24" font-size="16" font-weight="600" fill="#203b54">四只白酒股占基金净值</text><text x="458" y="24" text-anchor="end" font-size="12" fill="#738497">2026年季末</text>';
+  const grid = ticks.map(value => '<path d="M'+left+' '+y(value)+'H'+right+'" stroke="'+(value===0?'#b7c3ce':'#e8edf2')+'" stroke-width="1"/><text x="'+(left-7)+'" y="'+(y(value)+3)+'" text-anchor="end" font-size="'+axisFont+'" fill="#758699">'+value+'%</text>').join('');
+  const bars = values.map((value,index) => '<rect data-value="'+value+'" x="'+(centers[index]-barWidth/2)+'" y="'+y(value)+'" width="'+barWidth+'" height="'+(bottom-y(value))+'" fill="'+(index===2?'#244f76':'#98adbf')+'"/><text x="'+centers[index]+'" y="'+(y(value)-(compact?6:10))+'" text-anchor="middle" font-size="'+valueFont+'" font-weight="'+(index===2?'600':'400')+'" fill="'+(index===2?'#244f76':'#53697e')+'">'+value.toFixed(2)+'%</text><text x="'+centers[index]+'" y="'+(bottom+(compact?19:25))+'" text-anchor="middle" font-size="'+(compact?10:14)+'" fill="#5e7183">'+['一季末','二季末','三季末'][index]+'</text>').join('');
+  return '<svg class="financial-chart" data-chart="wine-exposure" data-compact="'+compact+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="2026年一至三季末四只白酒股占基金净值38.95%、15.68%、16.63%"><g font-family="Arial, PingFang SC, sans-serif">'+title+grid+bars+'</g></svg>';
+}
+
+function reportReturnBars() {
+  const values = [-17.48,-2.07], centers = [112,206], colors = ['#244f76','#98adbf'];
+  const top = 22, bottom = 110, scale = (bottom-top)/20;
+  const grid = [0,-10,-20].map(value => '<path d="M33 '+(top-value*scale)+'H254" stroke="'+(value===0?'#b7c3ce':'#e8edf2')+'" stroke-width="1"/><text x="26" y="'+(top-value*scale+3)+'" text-anchor="end" fill="#758699" font-size="9">'+value+'%</text>').join('');
+  const bars = values.map((value,index) => '<rect data-value="'+value+'" x="'+(centers[index]-11)+'" y="'+top+'" width="22" height="'+(-value*scale)+'" fill="'+colors[index]+'"/><text x="'+centers[index]+'" y="'+(top-value*scale+13)+'" text-anchor="middle" font-size="10.5" fill="'+(index===0?'#244f76':'#53697e')+'">'+value.toFixed(2)+'%</text><text x="'+centers[index]+'" y="130" text-anchor="middle" font-size="10" fill="#5e7183">'+['蓝筹精选','比较基准'][index]+'</text>').join('');
+  return '<svg class="financial-chart" data-chart="report-returns" viewBox="0 0 270 163" role="img" aria-label="2026年4至9月蓝筹精选A收益负17.48%，比较基准负2.07%，落后15.41个百分点"><g font-family="Arial, PingFang SC, sans-serif">'+grid+bars+'<text x="143" y="155" text-anchor="middle" font-size="11" fill="#53697e">落后基准 15.41 个百分点</text></g></svg>';
+}
+
 function chart(i){
+if(i===2)return exposureBars(true)
+if(i===4)return reportReturnBars()
 let content=['<path fill="#e3efff" d="M0 85L30 60 45 65 74 35 91 49 119 17 145 34 169 26 194 54 210 47 240 58V100H0Z"/><path d="M0 85L30 60 45 65 74 35 91 49 119 17 145 34 169 26 194 54 210 47 240 58" fill="none" stroke="#3078fe" stroke-width="3"/><path d="M119 17V100" stroke="#f68241" stroke-dasharray="4"/><circle cx="119" cy="17" r="5" fill="#ff8049"/><text x="130" y="17" fill="#d76125" font-size="14">买入</text>',
 '<path d="M0 88L24 65 42 70 63 41 85 52 111 23 130 37 158 10 188 33 210 63 240 24" stroke="#3876fa" fill="none" stroke-width="3"/><path d="M0 88L26 80 54 84 70 65 100 70 127 57 163 48 192 54 210 69 240 56" stroke="#ffa135" stroke-width="3" fill="none"/>',
-[38.95,15.68,16.63].map((v,j)=>'<rect x="'+(10+j*80)+'" y="'+(85-v*1.5)+'" width="60" height="'+v*1.5+'" fill="#7360e9" rx="4"/><text x="'+(40+j*80)+'" y="'+(79-v*1.5)+'" text-anchor="middle" font-size="14">'+v+'%</text><text x="'+(40+j*80)+'" y="103" text-anchor="middle" font-size="13">Q'+(j+1)+'</text>').join(''),
+'',
 '',''][i]
 if(i===3)return '<div class="news45"><span>五粮液经销商大会 · 宜宾</span><img alt="大会报道配图" src="https://oss.gz-cmc.com/pgcr/root/xinxishibao/upload/news/image/2026/12/19/1797691903674051821.jpg" onerror="this.remove()"></div>'
-if(i===4)return '<svg viewBox="0 0 252 102" role="img" aria-label="半年收益率，蓝筹精选 A 负17.48%，业绩比较基准负2.07%，相差15.41个百分点"><g font-size="13" fill="#667691">'+[0,1,2].map((v)=>'<path d="M'+(24+105*v)+' 22v52" stroke="#ced9ed" stroke-dasharray="3 2"/><text x="'+(24+105*v)+'" y="15" text-anchor="middle">'+(v-2)*10+'%</text>').join('')+'</g>'+[17.48,2.07].map((v,j)=>'<rect x="'+(234-v*10.5)+'" y="'+(28+j*25)+'" width="'+v*10.5+'" height="15" rx="4" fill="'+(j?'#f68b32':'#2864f2')+'"/>').join('')+'<text x="126" y="96" text-anchor="middle" font-weight="600" font-size="16" fill="#254987">落后基准 15.41 个百分点</text></svg>'
+
 
 return '<svg viewBox="0 0 240 108">'+content+'</svg>'}
 scenes.forEach((s,i)=>{
@@ -98,7 +124,7 @@ function replyDashboard(name) {
     case 'pk-differences':
       return wrap(pkTable([['2026年三季末','蓝筹精选','优质精选'],['腾讯＋阿里','9.18%','16.56%'],['中国海洋石油','6.22%','9.55%'],['华住集团','未入前十','9.35%']])) + '<small>未入前十不等于零持仓。</small>';
     case 'wine-quarter':
-      return chart(2) + '<small>前十中四酒股占净值 · 2026年一至三季末</small>';
+      return exposureBars(false) + '<small>前十中四酒股占净值 · 2026年一至三季末</small>';
     case 'wine-weight':
       return wrap(pkTable([['白酒股','6月末占净值','9月末占净值','股数变化'],['贵州茅台','5.62%','6.37%','−1万股'],['泸州老窖','4.62%','4.58%','−18万股'],['山西汾酒','2.71%','2.89%','−32万股'],['五粮液','2.73%','2.79%','不变'],['合计','15.68%','16.63%','—']])) + '<small>2026年季末持仓，股数变化为第三季度。</small>';
     case 'wine-scenario':
@@ -151,7 +177,7 @@ function holding(k,pk=false,cm=false,page=cm?2:pk?1:0) {
   question.className = 'q'; question.textContent = content.q; body.append(question);
   const box = document.createElement('div');
   box.className = 'answer study' + (page >= 3 ? ' study45' : page === 2 ? ' community' : '');
-  box.innerHTML = '<details open class="audit"><summary>正在分析 · 预设回放</summary><div></div></details><div class="reply" data-phase="analyzing"></div>';
+  box.innerHTML = '<details open class="audit"><summary>正在分析</summary><div></div></details><div class="reply" data-phase="analyzing"></div>';
   body.append(box);
   const audit = box.querySelector('.audit'), list = audit.lastElementChild, reply = box.querySelector('.reply');
   const chunks = [{kind:'heading',html:'<h3>'+content.title+'</h3>'},...content.blocks,{kind:'details',html:replySourceLinks(page)}];
@@ -166,7 +192,7 @@ function holding(k,pk=false,cm=false,page=cm?2:pk?1:0) {
     for (const item of content.log.slice(0,count)) {
       const p = document.createElement('p'); p.textContent = '✓ ' + item; list.append(p);
     }
-    audit.firstElementChild.textContent = count === 3 ? '分析过程 · 已核对3项依据 · 预设回放' : '分析中 · '+count+'/3 · 预设回放';
+    audit.firstElementChild.textContent = count === 3 ? '分析过程 · 已核对3项依据' : '分析中 · '+count+'/3';
   }
   function finish() {
     if (!valid()) return;
@@ -317,4 +343,12 @@ article:nth-child(n+4) .phone .box{margin:.6em 0;padding:.9em}
 .reply .ptabs button{padding:8px 12px;white-space:nowrap}
 @media(max-width:460px){.reply h4{font-size:16px}.reply .content-table{font-size:12px}.reply .content-table td{padding:8px 4px;min-width:58px}.reply .content-table td:first-child{min-width:80px}.reply .ptabs button{font-size:12px;padding:8px}.reply .table-wrap>.pt:not(.content-table){font-size:12px}}
 /* End TT reply presentation */
+
+/* Financial chart styling */
+.financial-chart{font-variant-numeric:tabular-nums;shape-rendering:geometricPrecision}
+.reply .financial-chart{margin:18px 0 8px}
+main>footer{display:grid;grid-template-columns:1fr auto 1fr}
+main>footer>.dots{grid-column:2}
+main>footer>.hint{grid-column:3;justify-self:end}
+/* End financial chart styling */
 </style></html>
