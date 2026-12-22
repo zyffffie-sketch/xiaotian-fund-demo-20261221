@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小天 · AI 基金助手｜场景体验</title>
-<meta name="description" content="小天 AI 基金助手五场景互动原型：收益复盘、基金 PK、社区观点核查、热点追踪和季报解读。模拟数据与预设回答。"><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小易 · AI 基金助手｜场景体验</title>
+<meta name="description" content="小易 AI 基金助手五场景互动原型：收益复盘、基金 PK、社区观点核查、热点追踪和季报解读。模拟数据与预设回答。"><style>
 *{box-sizing:border-box}body{margin:0;color:#10213f;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(94%,1540px,190vh);margin:5vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 0 3vh}img{width:2.8em;vertical-align:middle}strong{font-size:1.4em}small,footer{color:#687991;font-size:13px}button{font:inherit;color:inherit;cursor:pointer;border:none;background:#edf3fc;border-radius:40px;padding:.6em 1em}button:hover{filter:brightness(.96)}header button{font:24px Arial;width:40px;height:40px;padding:0}button:disabled{opacity:.38}
 section{display:flex;gap:1.3%;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 article{flex:0 0 24%;aspect-ratio: .495;position:relative;overflow:hidden;border-radius:22px;scroll-snap-align:start;background:radial-gradient(ellipse at 10% 60%,#fff9,transparent 70%),linear-gradient(158deg,#f4f8ff 5%,var(--p) 63%,var(--a));container-type:inline-size;cursor:pointer;border:1px solid #dfe7f3}
@@ -14,9 +14,9 @@ footer{margin:2.5vh 0}.dots{display:flex;gap:6px}.dots button{padding:0;width:9p
 dialog{border:0;width:min(94%,480px);max-height:94dvh;border-radius:28px;background:linear-gradient(#deebff,#f5f8ff 60%);padding:22px;color:inherit}dialog::backdrop{background:#09193799;backdrop-filter:blur(7px)}dialog button{background:white;color:#2155ca;font-size:14px}dialog img{width:36px}.q{margin:20px 0 12px auto;width:fit-content;background:#2766ee;color:white;border-radius:18px 18px 4px 18px;padding:12px 16px}.answer{animation:enter .35s both}.answer h3{margin:0 0 8px;font-size:21px;line-height:1.4}.answer p{margin:10px 0}.answer .row{background:#f3f7ff;padding:10px;font-size:15px;border-radius:10px;margin:5px 0}.next{background:#2561ec;color:white}.step{margin:14px 0;color:#2561ec;animation:enter .35s both}.step:last-child:after{content:" •••";animation:pulse .6s infinite alternate}details{font-size:13px;color:#586d89}summary{cursor:pointer}dialog footer{flex-wrap:wrap;margin:14px 0} @keyframes pulse{to{opacity:.1}}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:1020px){article{flex-basis:32.45%}}@media(max-width:760px){article{flex-basis:49.3%}header small{display:none}}@media(max-width:520px){article{flex-basis:min(87%,38vh)}section{gap:12px}main{margin:3vh auto}strong{font-size:18px}footer{font-size:11px}}
 </style>
-<main><header><div><img src="assets/xiaotian.png" alt=""> <strong>小天 · AI 基金助手</strong>　<small>易方达互联网渠道服务构想</small></div><div><button aria-label="上一屏" onclick="move(-1)">‹</button> <button aria-label="下一屏" onclick="move(1)">›</button></div></header>
+<main><header><div><img src="assets/xiaoyi.png" alt="小易"> <strong>小易 · AI 基金助手</strong>　<small>易方达互联网渠道服务构想</small></div><div><button aria-label="上一屏" onclick="move(-1)">‹</button> <button aria-label="下一屏" onclick="move(1)">›</button></div></header>
 <section></section><footer>互动原型 · 模拟数据与预设回答<div class="dots"></div>点击海报体验</footer></main>
-<dialog><div class="row"><div><img src="assets/xiaotian.png" alt=""> <b id="title"></b></div><button onclick="dlg.close()">关闭 ×</button></div><div id="body" aria-live="polite"></div><footer id="actions"></footer><small>模拟分析 · 示例数据不代表真实产品表现，不构成投资建议</small></dialog>
+<dialog><div class="row"><div><img src="assets/xiaoyi.png" alt="小易"> <b id="title"></b></div><button onclick="dlg.close()">关闭 ×</button></div><div id="body" aria-live="polite"></div><footer id="actions"></footer><small>模拟分析 · 示例数据不代表真实产品表现，不构成投资建议</small></dialog>
 <script>
 const report45='reports/005827-2026Q'
 const evidence45={
@@ -68,7 +68,7 @@ const view45={
 const scenes=[
 ['持有','收益复盘','基金涨了，我怎么还亏了？','我的持仓','帮我算算这笔账','持有金额（元）','10,800.00','近一年涨幅|+8.00%','我的收益率|−10.00%','买入日净值 1.20，当前 1.08','核对买入日期|对齐净值区间|复算持有收益','你在年中买入，错过了前段上涨','年初净值 1.00，现在 1.08。你买入时净值已到 1.20。持有的 1 万份从 12,000 元变成 10,800 元，亏了 1,200 元。','我的持有收益率|−10.00%','基金全年涨幅|+8.00%','净值回到多少才持平？','净值要回到 1.20','从 1.08 回到 1.20，需要涨约 11.11%。示例按单笔买入计算，忽略费用和分红。','1.08 × (1 + 11.11%) ≈ 1.20'],
 ['基金','智能 PK','换个时间，谁更抗跌？','基金对比','对比近三个月','近一年收益率','成长 A vs 均衡 B','成长 A|+18.00%','均衡 B|+9.00%','两只基金近一年走势','提取两只基金净值|统一比较日期|核对区间最大回撤','近三个月，均衡 B 回撤更小','成长 A 全年涨得多，但近三个月从高点到随后低点跌了 12%。均衡 B 同期最大回撤只有 5%，两者相差 7 个百分点。','成长 A 最大回撤|−12.00%','均衡 B 最大回撤|−5.00%','我也亏了 12% 吗？','你的买入时间决定个人盈亏','12% 描述的是从区间高点跌到随后低点的幅度。要算你的收益，还需要每次买入的日期、金额和当前持有份额。','示例峰谷净值　1.25 → 1.10'],
-['社区','观点核查','蓝筹精选错过了白酒反弹？','基金讨论区','@小天 核实一下','12 月 15 日 · 财富号观点摘意','白酒涨了，蓝筹呢？','中证白酒|+9.31%','蓝筹精选 A|+0.11%','来源 · Wind、基金季报','核查','四只白酒股占净值比先降后升','','','','','','',''],
+['社区','观点核查','蓝筹精选错过了白酒反弹？','基金讨论区','@小易 核实一下','12 月 15 日 · 财富号观点摘意','白酒涨了，蓝筹呢？','中证白酒|+9.31%','蓝筹精选 A|+0.11%','来源 · Wind、基金季报','核查','四只白酒股占净值比先降后升','','','','','','',''],
 view45[3],view45[4]
 ]
 const $=x=>document.querySelector(x), rail=$('section'),dlg=$('dialog'),body=$('#body'),actions=$('#actions')
@@ -85,7 +85,7 @@ return '<svg viewBox="0 0 240 108">'+content+'</svg>'}
 scenes.forEach((s,i)=>{
 let card=document.createElement('article')
 card.style='--a:'+['#2164ef','#145edf','#6747d6','#c74636','#1764ce'][i]+';--p:'+['#c9dfff','#c0e6ff','#e0d8ff','#ffe2d9','#cce6ff'][i]
-card.innerHTML='<h2><em>'+s[0]+'</em>'+s[1]+'</h2><div class="sub">'+s[2]+'</div><div class="phone"><div class="bar row">9:41 <span>▴ ▰</span></div><nav><span>‹</span>'+s[3]+'<i>···</i></nav><div class="box"><small>'+s[5]+'</small><div class="big">'+s[6]+'</div>'+(i===2?'<small>11 月末至 12 月 15 日</small>':'')+ (i===3?chart(i):'')+row(s[7])+row(s[8])+(i===4?chart(i):'')+(i===2?'<small>四只白酒股占净值比 · 2026</small>':'')+((i===3||i===4)?'':chart(i))+'<small>'+s[9]+'</small></div><div class="box"><em>✦ ' + (i>=3?'问小天':'小天解读')+'</em><br>'+(i>=3?s[10]:s[11])+'</div></div><button class="jump">✦ '+s[4]+'<b>↗</b></button>'
+card.innerHTML='<h2><em>'+s[0]+'</em>'+s[1]+'</h2><div class="sub">'+s[2]+'</div><div class="phone"><div class="bar row">9:41 <span>▴ ▰</span></div><nav><span>‹</span>'+s[3]+'<i>···</i></nav><div class="box"><small>'+s[5]+'</small><div class="big">'+s[6]+'</div>'+(i===2?'<small>11 月末至 12 月 15 日</small>':'')+ (i===3?chart(i):'')+row(s[7])+row(s[8])+(i===4?chart(i):'')+(i===2?'<small>四只白酒股占净值比 · 2026</small>':'')+((i===3||i===4)?'':chart(i))+'<small>'+s[9]+'</small></div><div class="box"><em>✦ ' + (i>=3?'问小易':'小易解读')+'</em><br>'+(i>=3?s[10]:s[11])+'</div></div><button class="jump">✦ '+s[4]+'<b>↗</b></button>'
 card.onclick=()=>play(i);rail.append(card)
 })
 let offset=()=>rail.children[1].offsetLeft-rail.children[0].offsetLeft
@@ -100,7 +100,7 @@ const prices=["1.8978","1.9067","1.9113","1.9","1.8943","1.9035","1.8987","1.875
 const curve='<svg viewBox="0 0 270 120" aria-label="005827近一年单位净值"><path d="M4 21H266 M4 58H266 M4 95H266" stroke="#e7edf5"/><polyline fill="none" stroke="#2767ea" stroke-width="2" points="'+prices.map((x,i)=>(4+262*i/(prices.length-1))+','+(8+(2.05-x)*122)).join(' ')+'"/><g font-size="11" fill="#61718c"><text x="3" y="115">25/12/18</text><text x="110" y="115">26/06/30</text><text x="213" y="115">26/12/18</text></g></svg>'
 let first=rail.children[0]
 first.querySelector('.sub').textContent='过去一年，哪几个月跌得最多？'
-first.querySelector('.phone').innerHTML='<div class="bar row">9:41 <span>▴ ▰</span></div><nav>我的基金 · 持有复盘</nav><div class="box"><b>易方达蓝筹精选混合A</b><br><small>005827　近一年涨跌幅</small><div class="big green">−27.31%</div>'+curve+row('5 月|−7.95%')+ '</div><div class="box"><em>✦ 小天解读</em><br>5 月、10 月和 3 月跌幅最大</div>'
+first.querySelector('.phone').innerHTML='<div class="bar row">9:41 <span>▴ ▰</span></div><nav>我的基金 · 持有复盘</nav><div class="box"><b>易方达蓝筹精选混合A</b><br><small>005827　近一年涨跌幅</small><div class="big green">−27.31%</div>'+curve+row('5 月|−7.95%')+ '</div><div class="box"><em>✦ 小易解读</em><br>5 月、10 月和 3 月跌幅最大</div>'
 first.querySelector('.jump').innerHTML='✦ 拆开看每月表现<b>↗</b>'
 const turns=[
 ['过去一年，蓝筹精选主要是哪几个月跌的？','核对 243 个净值点 · 对齐月末','5 月跌得最多，其次是 10 月、3 月','2025 年 12 月 18 日至 2026 年 12 月 18 日，基金跌了 27.31%。如果期初投 1 万元一直持有，三个跌幅最大的月份合计亏约 1,709 元，占全年净亏损约 63%。','每月亏损按月初实际持有市值计算。10 月跌幅大于 3 月，亏的钱却更少，因为到 10 月时持仓市值已经降低。',curve+['5 月　−7.95%|约亏 729 元','10 月　−5.82%|约亏 447 元','3 月　−5.42%|约亏 533 元'].map(row).join(''),'Wind · 005827.OF 单位净值 1.8978 → 1.3796。固定份额 × 各月首尾净值差，月初取上月末。两端的 12 月只算区间内部分。'],
@@ -159,7 +159,7 @@ const pkTurns=[
 ['若在意回撤，别用规模代替风险','过去一年蓝筹最大回撤 33.18%，优质 30.87%。两只都曾从高点跌去三成。若这笔钱近期要用，先核对可承受损失、开放日和到账时间。过往回撤不是未来亏损上限。'],
 ['若想增加海外配置，先核对投资范围','蓝筹通过港股通参与港股，优质为 QDII，可投资部分港股通以外的港股。QDII 标签不保证全球分散。两只的港股基准也不同，交易前还应核对当日限额、渠道费率和节假日。']],src:'蓝筹基准为沪深300 / 中证港股通综合 / 中债总指数，权重 45% / 35% / 20%。优质对应沪深300 / 中证香港300 / 中债总指数，50% / 30% / 20%。公司业绩为季后披露，用于观察经营风险。未读取个人账户。'}]
 const cmTurns=[{
-q:'@小天，看到有人说蓝筹精选错过了白酒反弹。基金持仓有何变化？',
+q:'@小易，看到有人说蓝筹精选错过了白酒反弹。基金持仓有何变化？',
 log:['定位 12 月 15 日财富号文章，分开发文日与复盘日','对照 005827 净值与中证白酒收盘点位','逐只核对三期重仓股数量与权重'],
 h:'二季度大幅减仓，三季末仍持有四只白酒股',
 p:'蓝筹精选 A 前十大重仓中的四只白酒股，合计占净值比例从一季度末的 38.95% 降至二季度末的 15.68%，三季度末小幅回升至 16.63%。变化主要发生在二季度。',
@@ -181,7 +181,7 @@ src:'分组为业务分析口径，非完整行业仓位。腾讯 6.06% 加阿�
 function holding(k,pk=false,cm=false,page=cm?2:pk?1:0){
 const section=scenes45[page]||cmTurns
 clearTimeout(timer);idx=page;if(!dlg.open)dlg.showModal()
-$('#title').textContent=page>=3?'小天 · '+scenes[page][0]+scenes[page][1]:cm?'小天 · 社区观点核查':pk?'小天 · 基金 PK':'小天 · 收益复盘'
+$('#title').textContent=page>=3?'小易 · '+scenes[page][0]+scenes[page][1]:cm?'小易 · 社区观点核查':pk?'小易 · 基金 PK':'小易 · 收益复盘'
 dlg.querySelector('small').textContent=page>=3?'005827 · '+(page===3?'2026/12/20 热点复盘':'2026 年三季报')+' · 预设回放，非投资建议':cm?'005827 · 复盘至 2026/12/18 · 预设回放，非投资建议':'历史净值 · 投研解读预设回放 · 模拟投入，非投资建议'
 if(!k){body.innerHTML='';body.scrollTop=0}
 const [q,,h,p,,g,src]=cm?['q','','h','p','','g','src'].map(x=>section[k][x]):pk?['q','','h','p','','g','src'].map(x=>pkTurns[k][x]):turns[k],{log,parts}=cm?section[k]:pk?pkTurns[k]:research[k]
