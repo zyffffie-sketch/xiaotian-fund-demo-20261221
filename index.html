@@ -16,7 +16,7 @@ dialog{border:0;width:min(94%,480px);max-height:94dvh;border-radius:28px;backgro
 </style>
 <main><header><div><img src="assets/xiaoyi.png" alt="小易"> <strong>小易 · AI 基金助手</strong></div><div><button aria-label="上一屏" onclick="move(-1)">‹</button> <button aria-label="下一屏" onclick="move(1)">›</button></div></header>
 <section></section><footer><div class="dots"></div><span class="hint">点击海报体验</span></footer></main>
-<dialog><div class="row"><div><img src="assets/xiaoyi.png" alt="小易"> <b id="title"></b></div><button onclick="dlg.close()">关闭 ×</button></div><div id="body" aria-live="polite"></div><footer id="actions"></footer><small>模拟分析 · 示例数据不代表真实产品表现，不构成投资建议</small></dialog>
+<dialog><div class="row"><div><img src="assets/xiaoyi.png" alt="小易"> <b id="title"></b></div><button onclick="dlg.close()">关闭 ×</button></div><div id="body" aria-live="polite"></div><footer id="actions"></footer></dialog>
 <script>
 const report45='reports/005827-2026Q'
 const view45={
@@ -174,7 +174,6 @@ function holding(k,pk=false,cm=false,page=cm?2:pk?1:0) {
   idx = page;
   if (!dlg.open) dlg.showModal();
   $('#title').textContent = '小易 · ' + ['收益复盘','基金PK','社区观点核查','市场热点追踪','季报解读'][page];
-  dlg.querySelector('small').textContent = '预设回放 · 历史数据按标注日期理解 · 非投资建议';
   if (!k) { body.innerHTML = ''; body.scrollTop = 0; }
   const question = document.createElement('div');
   question.className = 'q'; question.textContent = content.q; body.append(question);
@@ -280,7 +279,7 @@ function holding(k,pk=false,cm=false,page=cm?2:pk?1:0) {
 .study h4{font-size:16px;color:#164f9a;margin:20px 0 5px}.study p{line-height:1.8;margin:6px 0 12px}.study .audit{background:#f1f6ff;padding:11px 14px;border-radius:12px;margin-bottom:16px}.audit summary,.study a{color:#215ecc;cursor:pointer}.audit p{line-height:1.55;margin:8px 0 0}.flow{animation:enter .3s both}.study summary{cursor:pointer}.study .row{flex-wrap:wrap}.study+.q{margin-top:28px}dialog:has(.study){width:min(95%,560px)}dialog:has(.study) .q{scroll-margin-top:16px}dialog:has(.study) footer{position:sticky;bottom:0;background:#f5f8fff5;padding:9px 0;box-shadow:0 -5px 12px #f5f8ff}
 .pt{width:100%;font-size:clamp(11px,3vw,14px);border-collapse:collapse;text-align:right;margin:10px 0}.pt td{padding:8px 2px;border-bottom:1px solid #e8eff9}.pt td:first-child{text-align:left}.pt tr:first-child{font-weight:bold;background:#f5f8ff}.pt tr:first-child td:nth-child(2){color:#2467ee}.pt tr:first-child td:nth-child(3){color:#b65300}.ptabs{display:flex;gap:6px}.ptabs button{font-size:13px;padding:6px 11px}.period{padding:10px 0}.study details{margin:10px 0}
 
-dialog[open]:has(.study){display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);overflow:hidden;padding:16px 14px;gap:6px}
+dialog[open]:has(.study){display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:hidden;padding:16px 14px;gap:6px}
 dialog:has(.study) #body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 5px}
 dialog:has(.study) footer{position:static;margin:0;box-shadow:none;padding:5px;background:transparent}
 dialog:has(.study) footer button{max-width:100%;white-space:normal;line-height:1.45}
@@ -305,7 +304,6 @@ dialog[open]:has(.study){padding:10px 6px;border-radius:18px}
 .study .pt td:last-child{padding-right:5px}
 .community .pt{font-size:clamp(11px,3.25vw,14px)}
 dialog:has(.study) footer button{font-size:13px;padding:8px}
-dialog:has(.study)>small{font-size:11px;padding-inline:6px}
 }
 @media(max-height:440px){dialog[open]:has(.study){display:block;overflow:auto}}
 
