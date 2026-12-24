@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;color:#10213f;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(94%,1540px,190vh);margin:5vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 0 3vh}img{width:2.8em;vertical-align:middle}strong{font-size:1.4em}small,footer{color:#687991;font-size:13px}button{font:inherit;color:inherit;cursor:pointer;border:none;background:#edf3fc;border-radius:40px;padding:.6em 1em}button:hover{filter:brightness(.96)}header button{font:24px Arial;width:40px;height:40px;padding:0}button:disabled{opacity:.38}
 section{display:flex;gap:1.3%;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 article{flex:0 0 24%;aspect-ratio: .495;position:relative;overflow:hidden;border-radius:22px;scroll-snap-align:start;background:radial-gradient(ellipse at 10% 60%,#fff9,transparent 70%),linear-gradient(158deg,#f4f8ff 5%,var(--p) 63%,var(--a));container-type:inline-size;cursor:pointer;border:1px solid #dfe7f3}
-h2{text-align:center;font-size:9.5cqw;letter-spacing:-.055em;margin:13cqw 0 2cqw}em{font-style:normal;color:var(--a)}.sub{text-align:center;color:#526381;font-size:5cqw;line-height:1.45;text-wrap:balance;padding:0 4cqw;min-height:14.5cqw;margin-bottom:6cqw}
+h2{text-align:center;font-size:9.5cqw;letter-spacing:-.055em;margin:13cqw 0 2cqw}em{font-style:normal;color:var(--a)}.sub{text-align:center;color:#526381;font-size:5cqw;line-height:1.45;white-space:nowrap;padding:0 4cqw;min-height:14.5cqw;margin-bottom:6cqw}
 .phone{background:linear-gradient(#e4efff,#f5f7fc 32%);width:82%;margin:auto;border:1.65cqw solid #162036;border-radius:12cqw;padding:3cqw 2.6cqw;height:173cqw;box-shadow:0 0 0 2px #fff9,0 10px 32px #13377f25;font-size:4.3cqw;transition:.32s}
 article:hover .phone{transform:translateY(-2cqw)}
 .bar{font:bold 3.6cqw Arial;padding:0 4cqw 4cqw}.bar:before{content:"";width:22cqw;height:6cqw;background:#101827;border-radius:30px;position:absolute;left:39cqw}
@@ -20,13 +20,13 @@ dialog{border:0;width:min(94%,480px);max-height:94dvh;border-radius:28px;backgro
 <script>
 const report45='reports/005827-2026Q'
 const view45={
-3:['热点','持仓关联','一条新闻,和我的基金有什么关系','热点解读','看对持仓的影响','12 月 18 日 · 经销商大会','五粮液稳酒价，减少压货','五粮液|2.79%','四只白酒股合计|16.63%','蓝筹精选 A · 三季末净值占比','酒价稳了，基金就会涨吗？'],
-4:['季报','策略透视','追踪业绩、持仓和策略差异何时出现','回看三季报','查看分季对比','蓝筹精选 A · 2026 年三季报','近半年业绩对比','<span style="color:#244f76">● 蓝筹精选 A</span>|−17.48%','<span style="color:#98adbf">● 业绩比较基准</span>|−2.07%','2026 年 4 月至 9 月 · 季报 §3.2.1','这半年，哪一季落后更多？']}
+3:['热点','持仓关联','一条新闻，<br>和我的基金有什么关系','热点解读','看对持仓的影响','12 月 18 日 · 经销商大会','五粮液稳酒价，减少压货','五粮液|2.79%','四只白酒股合计|16.63%','蓝筹精选 A · 三季末净值占比','酒价稳了，基金就会涨吗？'],
+4:['季报','策略透视','追踪业绩、持仓和策略<br>差异何时出现','季报解读','查看分季对比','蓝筹精选 A · 2026 年三季报','近半年业绩对比','<span style="color:#244f76">● 蓝筹精选 A</span>|−17.48%','<span style="color:#98adbf">● 业绩比较基准</span>|−2.07%','2026 年 4 月至 9 月<br>来源：三季报第 3.2.1 节','这半年，哪一季落后更多？']}
 
 const scenes=[
-['持有','收益复盘','关联买入时点与持仓变化，看懂这笔钱为何赚亏','我的持仓','帮我算算这笔账','持有金额（元）','10,800.00','近一年涨幅|+8.00%','我的收益率|−10.00%','买入日净值 1.20，当前 1.08','核对买入日期|对齐净值区间|复算持有收益','你在年中买入，错过了前段上涨','年初净值 1.00，现在 1.08。你买入时净值已到 1.20。持有的 1 万份从 12,000 元变成 10,800 元，亏了 1,200 元。','我的持有收益率|−10.00%','基金全年涨幅|+8.00%','净值回到多少才持平？','净值要回到 1.20','从 1.08 回到 1.20，需要涨约 11.11%。示例按单笔买入计算，忽略费用和分红。','1.08 × (1 + 11.11%) ≈ 1.20'],
-['基金','差异解码','穿透持仓与投资策略，看懂表现背后的差异','基金对比','对比近三个月','近一年收益率','成长 A vs 均衡 B','成长 A|+18.00%','均衡 B|+9.00%','两只基金近一年走势','提取两只基金净值|统一比较日期|核对区间最大回撤','近三个月，均衡 B 回撤更小','成长 A 全年涨得多，但近三个月从高点到随后低点跌了 12%。均衡 B 同期最大回撤只有 5%，两者相差 7 个百分点。','成长 A 最大回撤|−12.00%','均衡 B 最大回撤|−5.00%','我也亏了 12% 吗？','你的买入时间决定个人盈亏','12% 描述的是从区间高点跌到随后低点的幅度。要算你的收益，还需要每次买入的日期、金额和当前持有份额。','示例峰谷净值　1.25 → 1.10'],
-['社区','观点核查','对照原始证据，辨清讨论里的事实与推断','基金讨论区','@小易 核实一下','12 月 15 日 · 财富号观点摘意','蓝筹精选错过了白酒反弹？','中证白酒|+9.31%','蓝筹精选 A|+0.11%','来源 · Wind、基金季报','核查','四只白酒股占净值比先降后升','','','','','','',''],
+['持有','收益复盘','关联买入时点与持仓变化，<br>看懂这笔钱为何赚亏','我的持仓','帮我算算这笔账','持有金额（元）','10,800.00','近一年涨幅|+8.00%','我的收益率|−10.00%','买入日净值 1.20，当前 1.08','核对买入日期|对齐净值区间|复算持有收益','你在年中买入，错过了前段上涨','年初净值 1.00，现在 1.08。你买入时净值已到 1.20。持有的 1 万份从 12,000 元变成 10,800 元，亏了 1,200 元。','我的持有收益率|−10.00%','基金全年涨幅|+8.00%','净值回到多少才持平？','净值要回到 1.20','从 1.08 回到 1.20，需要涨约 11.11%。示例按单笔买入计算，忽略费用和分红。','1.08 × (1 + 11.11%) ≈ 1.20'],
+['基金','差异解码','穿透持仓与投资策略，<br>看懂表现背后的差异','基金PK与分析','对比近三个月','近一年收益率','成长 A vs 均衡 B','成长 A|+18.00%','均衡 B|+9.00%','两只基金近一年走势','提取两只基金净值|统一比较日期|核对区间最大回撤','近三个月，均衡 B 回撤更小','成长 A 全年涨得多，但近三个月从高点到随后低点跌了 12%。均衡 B 同期最大回撤只有 5%，两者相差 7 个百分点。','成长 A 最大回撤|−12.00%','均衡 B 最大回撤|−5.00%','我也亏了 12% 吗？','你的买入时间决定个人盈亏','12% 描述的是从区间高点跌到随后低点的幅度。要算你的收益，还需要每次买入的日期、金额和当前持有份额。','示例峰谷净值　1.25 → 1.10'],
+['社区','观点核查','对照原始证据，<br>辨清讨论里的事实与推断','基金讨论区','@小易 核实一下','12 月 15 日 · 财富号观点摘意','蓝筹精选错过了白酒反弹？','中证白酒|+9.31%','蓝筹精选 A|+0.11%','来源 · Wind、基金季报','核查','四只白酒股占净值比先降后升','','','','','','',''],
 view45[3],view45[4]
 ]
 const sceneOrder=[1,2,3,4,0]
@@ -101,7 +101,7 @@ function pkPlot(i){
 function pkTable(rows){return '<table class="pt">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
 function pkWindow(i){let d=pkData[i];return '<div class="ptabs">'+pkData.map((a,n)=>'<button class="'+(n===i?'next':'')+'" onclick="this.closest(\'.period\').innerHTML=pkWindow('+n+')">'+a[0]+'</button>').join('')+'</div>'+pkPlot(i)+pkTable([['人民币 A 类','蓝筹精选','优质精选'],['区间收益',d[2],d[3]],['最大回撤幅度',d[6],d[7]],['峰值 → 谷底',d[8],d[9]]])+'<small>日收益相关系数 '+d[4]+'　同涨同跌 '+d[5]+' 个交易日</small>'}
 const pkCard=rail.children[1]
-pkCard.querySelector('.phone').innerHTML='<div class="bar row">9:41 <span>▴ ▰</span></div><nav>基金对比</nav><div class="box"><b>近一年涨跌幅</b><br><small>截至 2026 年 12 月 18 日</small>'+row('<em>● 蓝筹精选 A</em>|−27.31%')+row('<span style="color:#c85808">● 优质精选 A</span>|−24.47%')+pkPlot(0)+'</div><div class="box"><em>✦ 三季报对比</em><br>前十大重仓中，8 只相同</div>'
+pkCard.querySelector('.phone').innerHTML='<div class="bar row">9:41 <span>▴ ▰</span></div><nav>基金PK与分析</nav><div class="box"><b>近一年涨跌幅</b><br><small>截至 2026 年 12 月 18 日</small>'+row('<em>● 蓝筹精选 A</em>|−27.31%')+row('<span style="color:#c85808">● 优质精选 A</span>|−24.47%')+pkPlot(0)+'</div><div class="box"><em>✦ 三季报对比</em><br>前十大重仓中，8 只相同</div>'
 pkCard.querySelector('.jump').innerHTML='✦ 看懂同跌与分化<b>↗</b>'
 rail.append(first);rail.scrollLeft=0;adjust()
 // BEGIN_TT_REPLIES
