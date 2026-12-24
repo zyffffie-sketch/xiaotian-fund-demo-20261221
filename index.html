@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小易 · AI 基金助手｜场景体验</title>
-<meta name="description" content="小易 AI 基金助手五场景互动原型：基金差异解码、社区观点核查、热点持仓关联、季报策略透视、持有收益复盘。模拟数据与预设回答。"><style>
+<meta name="description" content="小易 AI 基金助手五场景互动原型：基金pk和差异解读、社区观点核查、热点持仓关联、季报策略透视、持有收益复盘。模拟数据与预设回答。"><style>
 *{box-sizing:border-box}body{margin:0;color:#10213f;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(94%,1540px,190vh);margin:5vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 0 3vh}img{width:2.8em;vertical-align:middle}strong{font-size:1.4em}small,footer{color:#687991;font-size:13px}button{font:inherit;color:inherit;cursor:pointer;border:none;background:#edf3fc;border-radius:40px;padding:.6em 1em}button:hover{filter:brightness(.96)}header button{font:24px Arial;width:40px;height:40px;padding:0}button:disabled{opacity:.38}
 section{display:flex;gap:1.3%;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 article{flex:0 0 24%;aspect-ratio: .495;position:relative;overflow:hidden;border-radius:22px;scroll-snap-align:start;background:radial-gradient(ellipse at 10% 60%,#fff9,transparent 70%),linear-gradient(158deg,#f4f8ff 5%,var(--p) 63%,var(--a));container-type:inline-size;cursor:pointer;border:1px solid #dfe7f3}
@@ -26,7 +26,7 @@ const view45={
 
 const scenes=[
 ['持有','收益复盘','关联买入时点与持仓变化，<br>看懂这笔钱为何赚亏','我的持仓','帮我算算这笔账','持有金额（元）','10,800.00','近一年涨幅|+8.00%','我的收益率|−10.00%','买入日净值 1.20，当前 1.08','核对买入日期|对齐净值区间|复算持有收益','你在年中买入，错过了前段上涨','年初净值 1.00，现在 1.08。你买入时净值已到 1.20。持有的 1 万份从 12,000 元变成 10,800 元，亏了 1,200 元。','我的持有收益率|−10.00%','基金全年涨幅|+8.00%','净值回到多少才持平？','净值要回到 1.20','从 1.08 回到 1.20，需要涨约 11.11%。示例按单笔买入计算，忽略费用和分红。','1.08 × (1 + 11.11%) ≈ 1.20'],
-['基金','差异解码','穿透持仓与投资策略，<br>看懂表现背后的差异','基金PK与分析','对比近三个月','近一年收益率','成长 A vs 均衡 B','成长 A|+18.00%','均衡 B|+9.00%','两只基金近一年走势','提取两只基金净值|统一比较日期|核对区间最大回撤','近三个月，均衡 B 回撤更小','成长 A 全年涨得多，但近三个月从高点到随后低点跌了 12%。均衡 B 同期最大回撤只有 5%，两者相差 7 个百分点。','成长 A 最大回撤|−12.00%','均衡 B 最大回撤|−5.00%','我也亏了 12% 吗？','你的买入时间决定个人盈亏','12% 描述的是从区间高点跌到随后低点的幅度。要算你的收益，还需要每次买入的日期、金额和当前持有份额。','示例峰谷净值　1.25 → 1.10'],
+['基金','pk和差异解读','穿透持仓与投资策略，<br>看懂表现背后的差异','基金PK与分析','对比近三个月','近一年收益率','成长 A vs 均衡 B','成长 A|+18.00%','均衡 B|+9.00%','两只基金近一年走势','提取两只基金净值|统一比较日期|核对区间最大回撤','近三个月，均衡 B 回撤更小','成长 A 全年涨得多，但近三个月从高点到随后低点跌了 12%。均衡 B 同期最大回撤只有 5%，两者相差 7 个百分点。','成长 A 最大回撤|−12.00%','均衡 B 最大回撤|−5.00%','我也亏了 12% 吗？','你的买入时间决定个人盈亏','12% 描述的是从区间高点跌到随后低点的幅度。要算你的收益，还需要每次买入的日期、金额和当前持有份额。','示例峰谷净值　1.25 → 1.10'],
 ['社区','观点核查','对照原始证据，<br>辨清讨论里的事实与推断','基金讨论区','@小易 核实一下','12 月 15 日 · 财富号观点摘意','蓝筹精选错过了白酒反弹？','中证白酒|+9.31%','蓝筹精选 A|+0.11%','来源 · Wind、基金季报','核查','四只白酒股占净值比先降后升','','','','','','',''],
 view45[3],view45[4]
 ]
